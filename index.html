@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Gift 💖</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  font-family:Arial;
+  overflow-x:hidden;
+  padding:20px;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  color:#ff2d55;
+  font-size:18px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh); opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* card */
+.box{
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(8px);
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  width:100%;
+  max-width:380px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.6);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+h1{
+  color:#e91e63;
+}
+
+button{
+  margin-top:12px;
+  padding:10px 18px;
+  border:none;
+  background:#e91e63;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+button:hover{
+  background:#c2185b;
+}
+
+/* letter */
+#letter{
+  margin-top:15px;
+  text-align:left;
+  background:#fff0f5;
+  padding:15px;
+  border-radius:10px;
+  display:none;
+  white-space:pre-line;
+  line-height:1.6;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* glowing text */
+.glow{
+  color:#e91e63;
+  text-shadow:0 0 5px #ffb6c1,0 0 10px #ff69b4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1 class="glow">🎁 Special Gift</h1>
+
+<p>Tap below to open your heart ❤️</p>
+
+<button onclick="openLetter()">Open My Heart 💌</button>
+
+<div id="letter"></div>
+</div>
+
+<script>
+const text = `Dear Mishra ji ❤️,
+
+You are very special to me. 💖  
+You bring happiness, peace and smile into my life ✨
+
+I feel lucky to have you in my life.  
+Even your small presence makes my day better 🌸
+
+I always pray for your happiness and success 😊
+
+No matter what happens, you will always have a special place in my heart 💫
+
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+I love you ❤️
+
+Your loving,
+Akanksha ✨`;
+
+let i = 0;
+let typingStarted = false;
+
+function openLetter(){
+  let letter = document.getElementById("letter");
+  letter.style.display = "block";
+  letter.innerHTML = "";
+
+  if(!typingStarted){
+    typingStarted = true;
+    typeWriter();
+  }
+}
+
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("letter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 18);
+  }
+}
+
+/* hearts */
+function createHearts(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (10 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHearts,400);
+</script>
+
+</body>
+</html>
